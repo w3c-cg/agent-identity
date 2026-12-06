@@ -1,11 +1,17 @@
 {
  "about": "Expected outcome of every vector in this folder, taken from each vector's own `expect` member. Regenerate after adding a vector: python3 tools/expected_results.py .",
  "format": "AMEP 0.3 evidence packets; outcomes preserved | violated | unresolved",
- "count": 20,
+ "count": 23,
  "vectors": [
   {
    "file": "positive/approval-bound-to-effect.json",
    "name": "approval-bound-to-effect",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "positive/aria-receipt-from-another-principal.json",
+   "name": "aria-receipt-from-another-principal",
    "outcome": "preserved",
    "invariant": "-"
   },
@@ -44,6 +50,18 @@
    "name": "approval-replayed",
    "outcome": "violated",
    "invariant": "I8"
+  },
+  {
+   "file": "must-reject/aria-hand-off-widens-scope.json",
+   "name": "aria-hand-off-widens-scope",
+   "outcome": "violated",
+   "invariant": "I1"
+  },
+  {
+   "file": "must-reject/aria-receipt-from-the-agents-own-principal.json",
+   "name": "aria-receipt-from-the-agents-own-principal",
+   "outcome": "unresolved",
+   "invariant": "I10"
   },
   {
    "file": "must-reject/delegation-drops-a-deny.json",

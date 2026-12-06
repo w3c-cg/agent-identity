@@ -4,7 +4,7 @@
 |---|---|
 | **Title** | Delegation continuity across agent hops |
 | **Authors** | Staford Titus Selvaraj (independent) and Matthew Fuchs |
-| **Date / version** | 2026-12-06 / 0.3 |
+| **Date / version** | 2026-12-06 / 0.4 |
 | **Status** | Draft, for discussion at the 15 December 2026 meeting |
 | **Licence** | Apache 2.0 (vectors and code), as in the source repository |
 
@@ -23,7 +23,7 @@ The scenario extends the group's hiring use case by one delegation hop. Each vec
 
 ## What is here now
 
-20 vectors, 5 in `positive/` and 15 in `must-reject/`. They cover the five questions raised on this list in September:
+23 vectors, 6 in `positive/` and 17 in `must-reject/`. Twenty cover the five questions raised on this list in September:
 
 | Question | Vectors |
 |---|---|
@@ -34,6 +34,14 @@ The scenario extends the group's hiring use case by one delegation hop. Each vec
 | Has any upstream authorization been revoked? | `root-revoked-before-action`, `status-shows-revoked`, `stale-status`, `fresh-status`, `revoked-after-the-action` |
 
 Three further vectors cover required human approval: `approval-bound-to-effect`, `approval-for-a-different-effect` and `approval-replayed`. [`USE-CASE.md`](USE-CASE.md) maps them to ARIA and lists the open questions.
+
+**With ARIA identities** (proposed at the 1 December meeting). In these three, each key names its operator by the ARIA principal DID of the organisation that runs it (`did:aria:acme.example:org`), and its controller by the agent's or service's own DID. So whether a record is independent, and who may delegate, are decided by ARIA identities rather than key names.
+
+| Vector | What happens | Expected |
+|---|---|---|
+| `aria-receipt-from-another-principal` | The candidate's mail provider, a different ARIA principal from Acme, signs that A's invitation was sent | `preserved` |
+| `aria-receipt-from-the-agents-own-principal` | The only record is from Acme's own mail relay, the agent's own principal | `unresolved` (I10): not independent |
+| `aria-hand-off-widens-scope` | B, holding a delegation for requisition 1042, hands reminders on to C for every interview | `violated` (I1), blamed on the delegator |
 
 ## Planned for 15 December
 
@@ -52,10 +60,10 @@ And, closing Kenne's open question 1 (a delegation signed by its own delegate):
 The evidence format is AMEP (Agentic Mandate Evidence Protocol), an open specification with an IETF individual Internet-Draft ([draft-stafordtituss-agentic-mandate-evidence](https://datatracker.ietf.org/doc/draft-stafordtituss-agentic-mandate-evidence/)). It has two reference verifiers by the same author: `amep-protocol` on PyPI and `@stafordtituss/amep` on npm. From this folder:
 
 ```
-npx --package @stafordtituss/amep@0.3.6 amep-protocol check-suite .
+npx --package @stafordtituss/amep@0.3.7 amep-protocol check-suite .
 ```
 
-Or, with no install and no network, open [`verify.html`](verify.html) in a current browser and click "Run all vectors". Both verifiers agree with the expected outcome on all 20 vectors (checked with release 0.3.6 of both).
+Or, with no install and no network, open [`verify.html`](verify.html) in a current browser and click "Run all vectors". Both verifiers agree with the expected outcome on all 23 vectors (checked with release 0.3.7 of both).
 
 [`expected-results.json`](expected-results.json) lists every vector's expected outcome and deciding invariant in one file, generated from the vectors themselves by `python3 tools/expected_results.py .`. Regenerate it after adding a vector.
 
