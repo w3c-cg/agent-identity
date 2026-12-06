@@ -4,7 +4,7 @@
 |---|---|
 | **Title** | Delegation continuity across agent hops |
 | **Authors** | Staford Titus Selvaraj (independent) and Matthew Fuchs |
-| **Date / version** | 2026-12-05 / 0.2 |
+| **Date / version** | 2026-12-06 / 0.3 |
 | **Status** | Draft, for discussion at the 15 December 2026 meeting |
 | **Licence** | Apache 2.0 (vectors and code), as in the source repository |
 
@@ -37,7 +37,7 @@ Three further vectors cover required human approval: `approval-bound-to-effect`,
 
 ## Planned for 15 December
 
-Matthew Fuchs's formal model of this use case (Lean, `mattdfuchs/agent-action-model`) contributes:
+Matthew Fuchs's formal model of this use case (Lean, `mattdfuchs/agent-action-model`) contributes the following, in [`from-the-model/`](from-the-model/), which describes the format and lists each planned file:
 
 - **the correct run, and the refused substitutions** the model rules out;
 - **revoking `d-1`, the middle hop.** Every current revocation vector targets the mandate. This case is from Kenne Ives's review on this list;
@@ -52,10 +52,12 @@ And, closing Kenne's open question 1 (a delegation signed by its own delegate):
 The evidence format is AMEP (Agentic Mandate Evidence Protocol), an open specification with an IETF individual Internet-Draft ([draft-stafordtituss-agentic-mandate-evidence](https://datatracker.ietf.org/doc/draft-stafordtituss-agentic-mandate-evidence/)). It has two reference verifiers by the same author: `amep-protocol` on PyPI and `@stafordtituss/amep` on npm. From this folder:
 
 ```
-npx --package @stafordtituss/amep@0.3.5 amep-protocol check-suite .
+npx --package @stafordtituss/amep@0.3.6 amep-protocol check-suite .
 ```
 
-Or, with no install and no network, open [`verify.html`](verify.html) in a current browser and click "Run all vectors". Both verifiers agree with the expected outcome on all 20 vectors (checked against https://github.com/stafordtituss/amep at commit 960f905).
+Or, with no install and no network, open [`verify.html`](verify.html) in a current browser and click "Run all vectors". Both verifiers agree with the expected outcome on all 20 vectors (checked with release 0.3.6 of both).
+
+[`expected-results.json`](expected-results.json) lists every vector's expected outcome and deciding invariant in one file, generated from the vectors themselves by `python3 tools/expected_results.py .`. Regenerate it after adding a vector.
 
 ## Relation to ARIA
 

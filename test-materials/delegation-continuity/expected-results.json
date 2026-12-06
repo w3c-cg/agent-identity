@@ -1,0 +1,127 @@
+{
+ "about": "Expected outcome of every vector in this folder, taken from each vector's own `expect` member. Regenerate after adding a vector: python3 tools/expected_results.py .",
+ "format": "AMEP 0.3 evidence packets; outcomes preserved | violated | unresolved",
+ "count": 20,
+ "vectors": [
+  {
+   "file": "positive/approval-bound-to-effect.json",
+   "name": "approval-bound-to-effect",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "positive/deny-added-by-delegate.json",
+   "name": "deny-added-by-delegate",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "positive/fresh-status.json",
+   "name": "fresh-status",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "positive/revoked-after-the-action.json",
+   "name": "revoked-after-the-action",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "positive/within-bounds.json",
+   "name": "within-bounds",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "must-reject/approval-for-a-different-effect.json",
+   "name": "approval-for-a-different-effect",
+   "outcome": "violated",
+   "invariant": "I8"
+  },
+  {
+   "file": "must-reject/approval-replayed.json",
+   "name": "approval-replayed",
+   "outcome": "violated",
+   "invariant": "I8"
+  },
+  {
+   "file": "must-reject/delegation-drops-a-deny.json",
+   "name": "delegation-drops-a-deny",
+   "outcome": "violated",
+   "invariant": "I1"
+  },
+  {
+   "file": "must-reject/delegation-outlives-parent.json",
+   "name": "delegation-outlives-parent",
+   "outcome": "violated",
+   "invariant": "I1"
+  },
+  {
+   "file": "must-reject/delegation-raises-effect-class.json",
+   "name": "delegation-raises-effect-class",
+   "outcome": "violated",
+   "invariant": "I1"
+  },
+  {
+   "file": "must-reject/delegation-widens-scope.json",
+   "name": "delegation-widens-scope",
+   "outcome": "violated",
+   "invariant": "I1"
+  },
+  {
+   "file": "must-reject/depth-not-decreasing.json",
+   "name": "depth-not-decreasing",
+   "outcome": "violated",
+   "invariant": "I1"
+  },
+  {
+   "file": "must-reject/effect-outside-delegated-scope.json",
+   "name": "effect-outside-delegated-scope",
+   "outcome": "violated",
+   "invariant": "I2"
+  },
+  {
+   "file": "must-reject/executed-differs-from-declared.json",
+   "name": "executed-differs-from-declared",
+   "outcome": "violated",
+   "invariant": "I2"
+  },
+  {
+   "file": "must-reject/identity-only.json",
+   "name": "identity-only",
+   "outcome": "unresolved",
+   "invariant": "I7"
+  },
+  {
+   "file": "must-reject/redelegation-without-right.json",
+   "name": "redelegation-without-right",
+   "outcome": "violated",
+   "invariant": "I1"
+  },
+  {
+   "file": "must-reject/root-revoked-before-action.json",
+   "name": "root-revoked-before-action",
+   "outcome": "violated",
+   "invariant": "I6"
+  },
+  {
+   "file": "must-reject/self-issued-delegation.json",
+   "name": "self-issued-delegation",
+   "outcome": "unresolved",
+   "invariant": "I7"
+  },
+  {
+   "file": "must-reject/stale-status.json",
+   "name": "stale-status",
+   "outcome": "unresolved",
+   "invariant": "I7"
+  },
+  {
+   "file": "must-reject/status-shows-revoked.json",
+   "name": "status-shows-revoked",
+   "outcome": "violated",
+   "invariant": "I6"
+  }
+ ]
+}
