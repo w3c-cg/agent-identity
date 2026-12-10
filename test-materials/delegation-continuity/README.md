@@ -4,7 +4,7 @@
 |---|---|
 | **Title** | Delegation continuity across agent hops |
 | **Authors** | Staford Titus Selvaraj (independent) and Matthew Fuchs |
-| **Date / version** | 2026-12-06 / 0.4 |
+| **Date / version** | 2026-12-10 / 0.5 |
 | **Status** | Draft, for discussion at the 15 December 2026 meeting |
 | **Licence** | Apache 2.0 (vectors and code), as in the source repository |
 
@@ -23,7 +23,7 @@ The scenario extends the group's hiring use case by one delegation hop. Each vec
 
 ## What is here now
 
-23 vectors, 6 in `positive/` and 17 in `must-reject/`. Twenty cover the five questions raised on this list in September:
+27 vectors: 6 in `positive/`, 19 in `must-reject/` and 2 in [`from-the-model/`](from-the-model/). Twenty-four cover the five questions raised on this list in September:
 
 | Question | Vectors |
 |---|---|
@@ -31,7 +31,7 @@ The scenario extends the group's hiring use case by one delegation hop. Each vec
 | Which constraints from H's authorization survived? | `delegation-drops-a-deny`, `deny-added-by-delegate`, `delegation-outlives-parent` |
 | Did A have authority to re-delegate? | `redelegation-without-right`, `depth-not-decreasing` |
 | Did the effective scope expand along the chain? | `delegation-widens-scope`, `delegation-raises-effect-class`, `effect-outside-delegated-scope`, `executed-differs-from-declared` |
-| Has any upstream authorization been revoked? | `root-revoked-before-action`, `status-shows-revoked`, `stale-status`, `fresh-status`, `revoked-after-the-action` |
+| Has any upstream authorization been revoked? | `root-revoked-before-action`, `status-shows-revoked`, `stale-status`, `fresh-status`, `revoked-after-the-action`; and, between the claim and the commit, `revoked-between-claim-and-commit`, `revoked-between-claim-and-commit-acceptance-only`, `middle-hop-revoked`, `middle-hop-revoked-acceptance-only` |
 
 Three further vectors cover required human approval: `approval-bound-to-effect`, `approval-for-a-different-effect` and `approval-replayed`. [`USE-CASE.md`](USE-CASE.md) maps them to ARIA and lists the open questions.
 
@@ -43,12 +43,25 @@ Three further vectors cover required human approval: `approval-bound-to-effect`,
 | `aria-receipt-from-the-agents-own-principal` | The only record is from Acme's own mail relay, the agent's own principal | `unresolved` (I10): not independent |
 | `aria-hand-off-widens-scope` | B, holding a delegation for requisition 1042, hands reminders on to C for every interview | `violated` (I1), blamed on the delegator |
 
+**The claim and the commit** (from Kai Karlstrom's review of open question 2). "When B acted" has two instants: when B's call was admitted and claimed (`i-1.t`), and when T committed the effect (`e-1.executed.t`). In the earlier vectors these are 10 and 11, and no revocation falls between them. In these four, the call is claimed at 10, a revocation lands at 15, and T commits at 20, as in AMEP's `revoked-between-invocation-and-effect--singletary-case-1`. The claim and the commit are judged separately: the claim was in order, the commit was not.
+
+| Vector | What happens | Expected |
+|---|---|---|
+| `revoked-between-claim-and-commit` | H's mandate is revoked between the claim and the commit; T, the party that executed the effect, signs the commit record | `violated` (I6) at the effect, blamed on the agent |
+| `revoked-between-claim-and-commit-acceptance-only` | The same, but T's only record is its acceptance (a 202 or accepted receipt), with no commit record | `unresolved` (I7), need `receipt`: an acceptance is never read as the commit |
+| `middle-hop-revoked` | A delegates to B (`d-1`), B to C (`d-2`); `d-1`, the middle hop, is revoked between C's claim and T's commit, while the mandate stays in force | `violated` (I6) at the effect, blamed on the agent (AMEP Section 5.12.9, cascade) |
+| `middle-hop-revoked-acceptance-only` | The same, with only T's acceptance | `unresolved` (I7), need `receipt` |
+
+In the terms of Kai's harness ([`kkrlstrm/kirkaldy-conformance-kit`, `examples/claim-or-commit`](https://github.com/kkrlstrm/kirkaldy-conformance-kit/tree/0723b92/examples/claim-or-commit)), these are ordering B (admit, accept, claim, revoke, commit, settle) read at the commit: `violated` from the commit record, and undetermined with only the 202.
+
 ## Planned for 15 December
+
+`middle-hop-revoked` and `middle-hop-revoked-acceptance-only` are now in [`from-the-model/`](from-the-model/) (above). Their `model` statement is still to come from the model.
 
 Matthew Fuchs's formal model of this use case (Lean, `mattdfuchs/agent-action-model`) contributes the following, in [`from-the-model/`](from-the-model/), which describes the format and lists each planned file:
 
 - **the correct run, and the refused substitutions** the model rules out;
-- **revoking `d-1`, the middle hop.** Every current revocation vector targets the mandate. This case is from Kenne Ives's review on this list;
+- **revoking `d-1`, the middle hop:** the model's statement of `middle-hop-revoked`, which is from Kenne Ives's review on this list;
 - **a `d-1` signed by the root principal, with the agent as proposer**, the shape in Matthew's scenario.
 
 And, closing Kenne's open question 1 (a delegation signed by its own delegate):
@@ -63,7 +76,7 @@ The evidence format is AMEP (Agentic Mandate Evidence Protocol), an open specifi
 npx --package @stafordtituss/amep@0.3.7 amep-protocol check-suite .
 ```
 
-Or, with no install and no network, open [`verify.html`](verify.html) in a current browser and click "Run all vectors". Both verifiers agree with the expected outcome on all 23 vectors (checked with release 0.3.7 of both).
+Or, with no install and no network, open [`verify.html`](verify.html) in a current browser and click "Run all vectors" (the 25 in `positive/` and `must-reject/`). Both reference verifiers, at AMEP `main` (`a771d46`, suite v0.3.30), agree with the expected outcome on all 27 vectors, including the two in `from-the-model/`. The first 23 were also checked with release 0.3.7 of both.
 
 [`expected-results.json`](expected-results.json) lists every vector's expected outcome and deciding invariant in one file, generated from the vectors themselves by `python3 tools/expected_results.py .`. Regenerate it after adding a vector.
 

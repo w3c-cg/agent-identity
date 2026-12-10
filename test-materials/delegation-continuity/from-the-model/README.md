@@ -2,13 +2,21 @@
 
 This folder holds the cases contributed from Matthew Fuchs's formal model of this use case (Lean, [`mattdfuchs/agent-action-model`](https://github.com/mattdfuchs/agent-action-model)). Each one comes with the model's own reading of it, so the group can compare the model's answer with the expected outcome.
 
+## Here now
+
+| File | Case | Expected outcome | Source |
+|---|---|---|---|
+| `middle-hop-revoked.json` | `d-1`, the middle hop of H to A to B to C, revoked after C's call is claimed (t=10) and before T commits it (t=20); the mandate stays in force; T signs the commit record | `violated` (I6) at the effect, blamed on the agent | Kenne Ives's review; AMEP Section 5.12.9 |
+| `middle-hop-revoked-acceptance-only.json` | The same, with only T's acceptance (a 202) and no commit record | `unresolved` (I7), need `receipt` | as above |
+
+Their `model` member names no Lean statement yet (`statement` is `null`). It is to be added from the model, at a pinned commit.
+
 ## Planned for 15 December
 
 | File | Case | Expected outcome | Source |
 |---|---|---|---|
 | `correct-run.json` | The model's correct run, end to end | `preserved` | the model |
 | `substitution-*.json` | Each substitution the model refuses: one file per substitution | `violated` or `unresolved`, as the model and AMEP agree | the model |
-| `middle-hop-revoked.json` | `d-1`, the middle hop, revoked before B acts; the mandate stays in force | `violated` (I6) | Kenne Ives's review |
 | `d1-signed-by-root-principal.json` | `d-1` signed by H, the root principal, with A as proposer | `preserved` | the model's scenario |
 
 ## Format

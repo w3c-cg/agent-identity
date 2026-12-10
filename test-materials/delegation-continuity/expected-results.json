@@ -1,7 +1,7 @@
 {
  "about": "Expected outcome of every vector in this folder, taken from each vector's own `expect` member. Regenerate after adding a vector: python3 tools/expected_results.py .",
  "format": "AMEP 0.3 evidence packets; outcomes preserved | violated | unresolved",
- "count": 23,
+ "count": 27,
  "vectors": [
   {
    "file": "positive/approval-bound-to-effect.json",
@@ -118,6 +118,20 @@
    "invariant": "I1"
   },
   {
+   "file": "must-reject/revoked-between-claim-and-commit-acceptance-only.json",
+   "name": "revoked-between-claim-and-commit-acceptance-only",
+   "outcome": "unresolved",
+   "invariant": "I7",
+   "need": "receipt"
+  },
+  {
+   "file": "must-reject/revoked-between-claim-and-commit.json",
+   "name": "revoked-between-claim-and-commit",
+   "outcome": "violated",
+   "invariant": "I6",
+   "blame": "agent"
+  },
+  {
    "file": "must-reject/root-revoked-before-action.json",
    "name": "root-revoked-before-action",
    "outcome": "violated",
@@ -140,6 +154,20 @@
    "name": "status-shows-revoked",
    "outcome": "violated",
    "invariant": "I6"
+  },
+  {
+   "file": "from-the-model/middle-hop-revoked-acceptance-only.json",
+   "name": "middle-hop-revoked-acceptance-only",
+   "outcome": "unresolved",
+   "invariant": "I7",
+   "need": "receipt"
+  },
+  {
+   "file": "from-the-model/middle-hop-revoked.json",
+   "name": "middle-hop-revoked",
+   "outcome": "violated",
+   "invariant": "I6",
+   "blame": "agent"
   }
  ]
 }
