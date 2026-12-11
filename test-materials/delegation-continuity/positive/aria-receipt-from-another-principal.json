@@ -1,0 +1,106 @@
+{
+ "name": "aria-receipt-from-another-principal",
+ "question": "The candidate's mail provider, a different ARIA principal from Acme, signs that the invitation was sent.",
+ "aria": "§8 aria-ap-receipt/1: the receiver signs; the principal DIDs show it is not the agent's own organisation",
+ "expect": {
+  "outcome": "preserved",
+  "invariant": "-"
+ },
+ "packet": {
+  "amep_version": "0.3",
+  "mandates": [
+   {
+    "id": "m-1",
+    "kind": "mandate",
+    "principal": "did:web:acme.example:people:hr-lead",
+    "subject_agent": "did:aria:acme.example:hiring-agent",
+    "claims": {
+     "actions": [
+      "hiring.read",
+      "calendar.write",
+      "communication.send"
+     ],
+     "resources": [
+      "hiring:candidate/*",
+      "calendar:interview/*",
+      "communication:candidate/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "external_send",
+     "exp": 100,
+     "depth": 2
+    },
+    "proof": {
+     "kid": "issuer-1",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "09cbe38236fdde26aff697f9487125ec6ebbe9807cfff493e270d44fb967fd59064a2df3a39e100e158aa6e328587eba92519d9c307a08a6322c6b00b7783205"
+    }
+   }
+  ],
+  "interpretations": [
+   {
+    "id": "a-1",
+    "kind": "interpretation",
+    "source": "curated",
+    "adapter": "mail_api",
+    "version": "v2",
+    "proof": {
+     "kid": "aria-hiring-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "9cd28fed13744a915be286a89d2e5229bb4f8f7b694c4918caedf20d097c8b263618770bb3a1896c849e170ff9353307892f27a8896e38db01b385df20625903"
+    }
+   }
+  ],
+  "invocations": [
+   {
+    "id": "i-1",
+    "kind": "invocation",
+    "authority_ref": "m-1",
+    "interpretation_ref": "a-1",
+    "actor": "did:aria:acme.example:hiring-agent",
+    "t": 10,
+    "declared": {
+     "action": "communication.send",
+     "resource": "communication:candidate/c-77/invitation",
+     "effect": "external_send"
+    },
+    "proof": {
+     "kid": "aria-hiring-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "90d9445fb89ac79db9da91b821f3c02c9059e754169c9480826621118c66c101aa2fc1c43ad6e36e38a0b7e413fc17caa42a54fc272f25e944128f7819edc50a"
+    }
+   }
+  ],
+  "effects": [
+   {
+    "id": "e-1",
+    "kind": "effect",
+    "invocation": "i-1",
+    "observed_by": "service:mail.example",
+    "assurance": "L3",
+    "invocation_digest": "bb92dd337b42f7ad6c1a4d1e55a8345ada21f8b76f8e547652451928706bf482",
+    "executed": {
+     "action": "communication.send",
+     "resource": "communication:candidate/c-77/invitation",
+     "effect": "external_send",
+     "released": [],
+     "t": 11
+    },
+    "proof": {
+     "kid": "aria-mail-provider",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "a8be8188c9bb39d7366eac2d1313109277c3a0bb6e25fccdd920ff127a3641e1f1d9e780aea5176f0dadc3b8cbe95faa4e23741706abe767615fc9e4bb15ff04"
+    }
+   }
+  ]
+ }
+}

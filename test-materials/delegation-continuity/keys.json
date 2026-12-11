@@ -1,0 +1,87 @@
+{
+ "issuer-1": {
+  "kid": "issuer-1",
+  "alg": "Ed25519",
+  "x": "f10ab371f310e425f6fd490914900d91dcbf0f8f9092b97a5b54db03fd159cfd",
+  "roles": [
+   "issuer",
+   "approver"
+  ]
+ },
+ "host-1": {
+  "kid": "host-1",
+  "alg": "Ed25519",
+  "x": "a47b0cbe987f84a9fe8cbd26c70ecd88af027be1bb6b3d238afc46deb644b24e",
+  "roles": [
+   "host"
+  ]
+ },
+ "observer-1": {
+  "kid": "observer-1",
+  "alg": "Ed25519",
+  "x": "0b9e3158bf50c36b257b0b765958ab985c83b568abb3b56e2ae990b666b2663f",
+  "roles": [
+   "observer"
+  ]
+ },
+ "aria-hiring-agent-host": {
+  "kid": "aria-hiring-agent-host",
+  "alg": "Ed25519",
+  "x": "65c6daad0dd6a02fe814937528baf5b0dff641fbe36ff23f168ad34cf34adebc",
+  "roles": [
+   "host"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "did:aria:acme.example:hiring-agent"
+ },
+ "aria-scheduling-agent-host": {
+  "kid": "aria-scheduling-agent-host",
+  "alg": "Ed25519",
+  "x": "cebb424c1ace64ce8b414725ecc341f3b132d0d2f7d8e3fea2020fca1cca151d",
+  "roles": [
+   "host"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "did:aria:acme.example:scheduling-agent"
+ },
+ "aria-reminder-agent-host": {
+  "kid": "aria-reminder-agent-host",
+  "alg": "Ed25519",
+  "x": "086c3be2574497cd40d0c707dad2274dbd808e220d32b9299dce38021560de13",
+  "roles": [
+   "host"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "did:aria:acme.example:reminder-agent"
+ },
+ "aria-mail-provider": {
+  "kid": "aria-mail-provider",
+  "alg": "Ed25519",
+  "x": "4d831cb2688b94a339dd127fa3cb08a4dbbf89ad2acc3a4dc70804855b183677",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:mail.example:org",
+  "controller": "service:mail.example"
+ },
+ "aria-acme-mail-relay": {
+  "kid": "aria-acme-mail-relay",
+  "alg": "Ed25519",
+  "x": "0d741c4f722e3b50191e7ec2bb842168f53539e78a4af0bf83e48f25671f3d38",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "service:relay.acme.example"
+ },
+ "aria-calendar-service": {
+  "kid": "aria-calendar-service",
+  "alg": "Ed25519",
+  "x": "16127fa7b37039c0e2612169e9b977038c7528c50bef2e59e9b302c7daa86b68",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:calendar-saas.example:org",
+  "controller": "service:calendar.acme.example"
+ }
+}
