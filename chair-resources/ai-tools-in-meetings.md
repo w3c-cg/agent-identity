@@ -101,6 +101,25 @@ The clearest case in a group like ours is a candidacy for chair or co-chair: the
 
 **On the record.** The minutes note that the person answered in person, or through a channel with each message confirmed. Nothing more is needed.
 
+## Visible during the meeting, not only in the minutes
+
+Recording afterwards which answers came from an agent keeps the record honest, but the others need to know it while they are listening, because that is when they decide how much weight to give an answer and whether to address the person directly. Knowing that an AI system is involved is not enough; what matters is at which step of the scale it is acting. A translated sentence, a relayed sentence and an answer formulated by an agent call for different reactions.
+
+This is a different declaration from the AI-use disclosure in the baseline draft. That disclosure says how a piece of content was produced. This one says who and what is present in the meeting, and in which role.
+
+**Before the session: a participation declaration.** Anyone who will take part with a tool declares it with the agenda, in the machine-readable form below: the person, the step (1 to 3), the tool or agent, the mandate for step 3, and any tool that listens or records on their behalf, such as a note-taking or transcription bot. Listening tools are declared even when they never speak, because they receive what everyone else says.
+
+**During the session: the step is always visible.**
+
+- The display name carries it: "Maria (step 1, translation)", "Agent for Maria (step 3, mandate)", "Notes bot for Maria (listening)".
+- Every message posted by a tool states its step and status, for example "[step 2, relayed for Maria, unconfirmed]" or "[step 3, answered by Maria's agent, approved by Maria]".
+- A change of step is announced when it happens. If an agent acting as a channel starts adding content of its own, it is at step 3 from that message on.
+- The chairs open the session by reading out the declarations, and anyone may ask at any time which step a message comes from.
+
+**After the session: the minutes keep the same labels**, contribution by contribution, so the record and what people saw in the meeting match.
+
+If a platform cannot show this in the display name, the chairs announce it at the start and the label goes into each message instead.
+
 ## Off the record
 
 Any participant may ask for part of a meeting to be held off the record, including without material being passed to agents or transcription tools. Trust between participants is easy to lose and hard to rebuild. When this happens, the group makes sure that people who rely on a tool to take part, for example for translation, still have another way to follow, such as a participant who interprets or a written summary afterwards. The minutes note when the off-the-record part started and ended and that tools were paused, without recording its content.
@@ -145,6 +164,18 @@ meeting_ai_participation:
     examples: [candidacy_for_chair_or_co_chair, votes, consensus_calls, objections, accepting_editor_or_action_item, commitments]
     channel_use_allowed: true
     channel_messages_confirmed_before_posting: true
+  participation_declaration:          # separate from AI-use disclosure: who and what is present, in which role
+    published_with_agenda: true
+    fields: [person, step, tool_or_agent, mandate_link, listening_tools]
+    listening_tools_declared: true    # note-taking, transcription, recording bots
+  live_visibility:
+    display_name_shows_step: true     # e.g. "Agent for <person> (step 3, mandate)"
+    each_tool_message_states: [step, acting_for, status]   # status: relayed | unconfirmed | approved | within_mandate
+    step_changes_announced: true
+    chairs_read_declarations_at_start: true
+    anyone_may_ask_step: true
+    fallback_if_platform_cannot_label: announce_at_start_and_label_each_message
+  minutes_labels_match_live_labels: true
   off_the_record:
     any_participant_may_request: true
     no_material_to_agents_or_transcription: true
@@ -158,4 +189,5 @@ meeting_ai_participation:
 2. For step 3, approve then post, answers within a published mandate, or both?
 3. What does a mandate have to contain to be enough, and where is it published before the session?
 4. Can the tools we use keep an original-language transcript next to the translation, and if not, do we keep the recording instead?
-5. Where do we publish the result: next to the agendas in the repository, and linked from each agenda?
+5. Should the step be visible during the session (display name, a label on each message), not only in the minutes, and do we ask for a participation declaration with the agenda, listening tools included?
+6. Where do we publish the result: next to the agendas in the repository, and linked from each agenda?
