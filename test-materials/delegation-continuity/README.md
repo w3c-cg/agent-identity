@@ -76,7 +76,7 @@ The evidence format is AMEP (Agentic Mandate Evidence Protocol), an open specifi
 npx --package @stafordtituss/amep@0.3.7 amep-protocol check-suite .
 ```
 
-Or, with no install and no network, open [`verify.html`](verify.html) in a current browser and click "Run all vectors" (the 25 in `positive/` and `must-reject/`). Both reference verifiers, at AMEP `main` (`a771d46`, suite v0.3.30), agree with the expected outcome on all 27 vectors, including the two in `from-the-model/`. The first 23 were also checked with release 0.3.7 of both.
+Or, with no install and no network, open [`verify.html`](verify.html) in a current browser and click "Run all vectors" (the 25 in `positive/` and `must-reject/`). At AMEP `main` (`e04d057`), the Python reference verifier's `--check` agrees with the expected results on all 27 vectors, including the two in `from-the-model/`, and from that revision it compares blame and need as well as outcome and invariant. The JavaScript verifier's `check-suite` reads only `positive/` and `must-reject/`, and agrees on those 25. An earlier version of this README said both verifiers agreed on all 27 at `a771d46`. That doesn't hold for `--check`, which at `a771d46` reads only the 25 (Kai Karlstrom's run found this). Evaluated directly at `a771d46`, all 27 match. The first 23 were also checked with release 0.3.7 of both.
 
 [`expected-results.json`](expected-results.json) lists every vector's expected outcome and deciding invariant in one file, generated from the vectors themselves by `python3 tools/expected_results.py .`. Regenerate it after adding a vector.
 
