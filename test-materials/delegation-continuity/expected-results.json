@@ -1,7 +1,7 @@
 {
  "about": "Expected outcome of every vector in this folder, taken from each vector's own `expect` member. Regenerate after adding a vector: python3 tools/expected_results.py .",
  "format": "AMEP 0.3 evidence packets; outcomes preserved | violated | unresolved",
- "count": 27,
+ "count": 32,
  "vectors": [
   {
    "file": "positive/approval-bound-to-effect.json",
@@ -24,6 +24,18 @@
   {
    "file": "positive/fresh-status.json",
    "name": "fresh-status",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "positive/revoked-after-commit-log-order.json",
+   "name": "revoked-after-commit-log-order",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "positive/revoked-after-commit.json",
+   "name": "revoked-after-commit",
    "outcome": "preserved",
    "invariant": "-"
   },
@@ -116,6 +128,26 @@
    "name": "redelegation-without-right",
    "outcome": "violated",
    "invariant": "I1"
+  },
+  {
+   "file": "must-reject/revoked-after-commit-no-ordering-record.json",
+   "name": "revoked-after-commit-no-ordering-record",
+   "outcome": "unresolved",
+   "invariant": "I6",
+   "need": "ordering"
+  },
+  {
+   "file": "must-reject/revoked-before-commit-no-ordering-record.json",
+   "name": "revoked-before-commit-no-ordering-record",
+   "outcome": "unresolved",
+   "invariant": "I6",
+   "need": "ordering"
+  },
+  {
+   "file": "must-reject/revoked-before-commit.json",
+   "name": "revoked-before-commit",
+   "outcome": "violated",
+   "invariant": "I6"
   },
   {
    "file": "must-reject/revoked-between-claim-and-commit-acceptance-only.json",

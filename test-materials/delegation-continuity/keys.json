@@ -83,5 +83,62 @@
   ],
   "operator": "did:aria:calendar-saas.example:org",
   "controller": "service:calendar.acme.example"
+ },
+ "aria-hr-lead-issuer": {
+  "kid": "aria-hr-lead-issuer",
+  "alg": "Ed25519",
+  "x": "3d34d641f24e2d8ec531ca1f342bb8929038cd4e042ae5871f8e38e01adb54ac",
+  "roles": [
+   "issuer"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "did:web:acme.example:people:hr-lead",
+  "clock_skew": 1
+ },
+ "aria-calendar-service-commit": {
+  "kid": "aria-calendar-service-commit",
+  "alg": "Ed25519",
+  "x": "72e23b1fe4dbde2fd461d8cafea50541477ed9b7fe36b7cfd74d7e5bab256063",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:calendar-saas.example:org",
+  "controller": "service:calendar.acme.example",
+  "clock_skew": 1
+ },
+ "aria-revocation-log": {
+  "kid": "aria-revocation-log",
+  "alg": "Ed25519",
+  "x": "181cb9c037ab715260a2ba8c85e4c6fdb22555e22da65e4fa7cc5102ed57f849",
+  "roles": [
+   "log"
+  ],
+  "operator": "did:aria:log.example:org",
+  "log": {
+   "id": "log:acme-revocations",
+   "witnesses": [
+    "aria-log-witness-1",
+    "aria-log-witness-2"
+   ],
+   "quorum": 2
+  }
+ },
+ "aria-log-witness-1": {
+  "kid": "aria-log-witness-1",
+  "alg": "Ed25519",
+  "x": "2a5603f08b7391ccfd9977bfde11aace79d5ecf74c4e671927c8b0efc220e4c7",
+  "roles": [
+   "witness"
+  ],
+  "operator": "did:aria:witness-1.example:org"
+ },
+ "aria-log-witness-2": {
+  "kid": "aria-log-witness-2",
+  "alg": "Ed25519",
+  "x": "868c3846f66c7158c3b94d5d17fd53e6a6661689d708f828f0b8d064d6b92b6e",
+  "roles": [
+   "witness"
+  ],
+  "operator": "did:aria:witness-2.example:org"
  }
 }

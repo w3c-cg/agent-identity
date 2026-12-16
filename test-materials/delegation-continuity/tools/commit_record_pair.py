@@ -33,6 +33,9 @@ from amep_protocol.core import digest  # noqa: E402
 AUTHORS = ["Daniel Carredano (ADAE)", "Staford Titus Selvaraj (AMEP)"]
 SOURCE = "https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/issues/410"
 CLAIM, COMMIT = 10, 20
+# Validity ends far beyond any clock skew a key could still declare (at most an hour each), so only the revocation
+# decides these five. With ends of 90 and 100, as in the other vectors, keys that state no skew leave the window itself open.
+EXP_M, EXP_D = 100000, 90000
 
 # name: (folder, revocation time, how the commit is ordered, expect). Pinned before any run; don't edit to fit a result.
 EXPECT = {
@@ -122,10 +125,10 @@ def packet(revoked_at, order):
     mandate = HR.sign({"id": "m-1", "kind": "mandate", "principal": H_DID, "subject_agent": A_DID, **revocation, "claims": {
         "actions": ["hiring.read", "calendar.write", "communication.send"],
         "resources": ["hiring:candidate/*", "calendar:interview/*", "communication:candidate/*"],
-        "deny_resources": EXEC_DENY, "data": ["candidate_pii->internal"], "ceiling": "external_send", "exp": 100, "depth": 2}}, v=2)
+        "deny_resources": EXEC_DENY, "data": ["candidate_pii->internal"], "ceiling": "external_send", "exp": EXP_M, "depth": 2}}, v=2)
     d1 = HA.sign({"id": "d-1", "kind": "delegation", "parent": "m-1", "delegate": B_DID, "claims": {
         "actions": ["calendar.write"], "resources": ["calendar:interview/req-1042/*"], "deny_resources": EXEC_DENY,
-        "data": ["candidate_pii->internal"], "ceiling": "write_shared", "exp": 90, "depth": 0}}, v=2)
+        "data": ["candidate_pii->internal"], "ceiling": "write_shared", "exp": EXP_D, "depth": 0}}, v=2)
     interp = HB.sign({"id": "a-1", "kind": "interpretation", "source": "curated", "adapter": "calendar_api", "version": "v3"}, v=2)
     body = {"action": "calendar.write", "resource": "calendar:interview/req-1042/slot-3", "effect": "write_shared"}
     inv = {"id": "i-1", "kind": "invocation", "authority_ref": "d-1", "interpretation_ref": "a-1", "actor": B_DID, "t": CLAIM, "declared": body}
