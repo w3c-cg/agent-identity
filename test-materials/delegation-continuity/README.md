@@ -76,6 +76,19 @@ Blame isn't pinned. In the revoked-before case the call came before the revocati
 
 The expected results were committed, in [`tools/commit_record_pair.py`](tools/commit_record_pair.py) and this table, before any of the five was evaluated. That script writes the vectors and their keys: `python3 -I tools/commit_record_pair.py . PATH/TO/amep`. On the first run, both verifiers agreed on the three revoked-before and no-ordering-record vectors, and returned `unresolved` (I2) for the two `preserved` ones, because their delegation and mandate ended at 90 and 100, within what keys that state no clock skew could still reach. The windows were widened to end far beyond any declarable skew, the expected results weren't changed, and on the second run both verifiers agree on all five.
 
+#### Missing precision, far apart
+
+Raised by Tymofii ([@aeoess](https://github.com/aeoess)) on [#410](https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/issues/410#issuecomment-7776067894), and read through ADAE by Daniel Carredano ([#410](https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/issues/410#issuecomment-7778311689), ADAE#53 at `230a544`). AMEP and ADAE differ on a commit record whose key states no precision. In AMEP (Section 5.12.2, v0.3.20), a key that states none still can't state more than 3600 s, so with the issuer at 1 s and T silent, an order resting on the default bound decides only beyond 3601 s. ADAE gives a missing precision no window, and asks for ordering evidence at any distance. Both are defensible. They differ on whether the 3600 s cap counts as a bound.
+
+In both, H's mandate is revoked at t=15, T's commit key states no precision, the revocation's issuer states 1 s, and both keys name their operator.
+
+| Vector | What happens | AMEP | ADAE |
+|---|---|---|---|
+| `revoked-3602s-before-commit-one-precision-unstated` | T commits at 3617, 3602 s after the revocation | `violated` (I6) | `unresolved`, need `ordering`: differs by design ([Daniel](https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/issues/410#issuecomment-7778311689)) |
+| `revoked-3600s-before-commit-one-precision-unstated` | T commits at 3615, 3600 s after | `unresolved` (I6), need `ordering` | `unresolved`, need `ordering`: agrees |
+
+The 3602 s vector's blame isn't pinned, as with `revoked-before-commit`. Its AMEP expected results were committed, in the same script and this table, before either was evaluated. Each vector carries the ADAE reading in an `adae` member.
+
 ## Planned for 15 December
 
 `middle-hop-revoked` and `middle-hop-revoked-acceptance-only` are now in [`from-the-model/`](from-the-model/) (above). Their `model` statement is still to come from the model.
