@@ -54,6 +54,28 @@ Three further vectors cover required human approval: `approval-bound-to-effect`,
 
 In the terms of Kai's harness ([`kkrlstrm/kirkaldy-conformance-kit`, `examples/claim-or-commit`](https://github.com/kkrlstrm/kirkaldy-conformance-kit/tree/0723b92/examples/claim-or-commit)), these are ordering B (admit, accept, claim, revoke, commit, settle) read at the commit: `violated` from the commit record, and undetermined with only the 202.
 
+### The commit-record pair
+
+**By Daniel Carredano (ADAE) and Staford Titus Selvaraj (AMEP)**, from [cosai-oasis/ws4-secure-design-agentic-systems#410](https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/issues/410#issuecomment-7755745284). A draft for review in this pull request; each vector names both authors in its `authors` member.
+
+Who establishes when the effect happened? The party that committed it, in a signed commit record. That record carries the committing party's identity, its own time for the commit, and the precision of its clock, and it may also be included in a log, so that the log's order places it against the revocation with no clocks at all. In AMEP terms the committing party is T, named by `observed_by` and by its key's `controller` and `operator`; its time is `executed.t`; the precision is its key's `clock_skew` (1 s here, and the same for the revocation's issuer); and the log is a witnessed revocation log (AMEP Section 5.12.7). These are the four claim-and-commit vectors above, rebuilt with ARIA identities, so that T and the issuer are named parties on different clocks.
+
+In all five, B's call is claimed at t=10 and T commits the write at t=20.
+
+| Vector | What happens | Expected |
+|---|---|---|
+| `revoked-before-commit` | H's mandate is revoked at 15. T's commit record states its precision | `violated` (I6) |
+| `revoked-after-commit` | The mandate is revoked at 25. T's commit record states its precision | `preserved` |
+| `revoked-before-commit-no-ordering-record` | As `revoked-before-commit`, but T's record states no precision and no log orders it | `unresolved` (I6), need `ordering` |
+| `revoked-after-commit-no-ordering-record` | As `revoked-after-commit`, but T's record states no precision and no log orders it | `unresolved` (I6), need `ordering` |
+| `revoked-after-commit-log-order` | As the one above, but T's record is included in the revocation log before the revocation | `preserved` |
+
+A log orders the commit only one way. A commit record can only be signed after the commit, so one logged before the revocation places the commit before it. One logged after places nothing, because the record may have been signed long after the commit (AMEP's `revocation-log--the-effect-s-own-receipt-is-logged-after-the-revocation`). So the revoked-before case rests on the clocks' stated precision, and has no log twin.
+
+Blame isn't pinned. In the revoked-before case the call came before the revocation and only the commit after it, which is the case [stafordtituss/amep#187](https://github.com/stafordtituss/amep/pull/187) settles (blame moves from the agent to the party whose record first departs from authority, here T). That pull request is still open, so the blame will be pinned once it's settled.
+
+The expected results were committed, in [`tools/commit_record_pair.py`](tools/commit_record_pair.py) and this table, before any of the five was evaluated. That script writes the vectors and their keys: `python3 -I tools/commit_record_pair.py . PATH/TO/amep`.
+
 ## Planned for 15 December
 
 `middle-hop-revoked` and `middle-hop-revoked-acceptance-only` are now in [`from-the-model/`](from-the-model/) (above). Their `model` statement is still to come from the model.
@@ -97,6 +119,8 @@ Other implementations' readings of these vectors, as their authors reported them
 - **No ADAE input (6):** the three approval vectors, `executed-differs-from-declared` and the two ARIA receipt vectors, which depend on approval binding, effect records or observer independence. These weren't scored.
 
 Scope, in Daniel's words: this is one run by the ADAE author through an adapter he wrote, not an independent check. ADAE#52 is a draft and hasn't been reviewed.
+
+The four that still diverge are the subject of [the commit-record pair](#the-commit-record-pair) above, which Daniel and Staford are writing together.
 
 ## Relation to ARIA
 
