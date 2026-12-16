@@ -80,6 +80,24 @@ Or, with no install and no network, open [`verify.html`](verify.html) in a curre
 
 [`expected-results.json`](expected-results.json) lists every vector's expected outcome and deciding invariant in one file, generated from the vectors themselves by `python3 tools/expected_results.py .`. Regenerate it after adding a vector.
 
+## Cross-readings
+
+Other implementations' readings of these vectors, as their authors reported them.
+
+**ADAE, by Daniel Carredano** ([cosai-oasis/ws4-secure-design-agentic-systems#410](https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/issues/410#issuecomment-7754986373)). Daniel ran the 27 vectors at `92cdd29` through ADAE. ADAE doesn't read AMEP packets, so an adapter he wrote ([danielcarredano/ADAE#50](https://github.com/danielcarredano/ADAE/pull/50)) translates each packet into ADAE delegation hops and revocation inputs; its translation rules are in his comment. ADAE's decisions are binary and fail closed, so `preserved` is read as allow, and `violated` and `unresolved` both as deny.
+
+| Result | ADAE delegation v1 | ADAE delegation v2 ([ADAE#52](https://github.com/danielcarredano/ADAE/pull/52)) |
+|---|---|---|
+| Agree | 13 | 17 |
+| Diverge | 8 | 4 |
+| No ADAE input | 6 | 6 |
+
+- **Now agree in v2 (4):** `delegation-widens-scope`, `delegation-drops-a-deny`, `aria-hand-off-widens-scope` and `delegation-raises-effect-class`. The v2 format checks scope and effect-class containment at delegation time, so ADAE now rejects the delegation itself, as AMEP does.
+- **Still diverge (4):** the claim-and-commit cases, `revoked-between-claim-and-commit` and `middle-hop-revoked` and their `-acceptance-only` twins. ADAE judges revocation when the enforcement point receives the call (at 10, before the revocation at 15), and has no commit record to read.
+- **No ADAE input (6):** the three approval vectors, `executed-differs-from-declared` and the two ARIA receipt vectors, which depend on approval binding, effect records or observer independence. These weren't scored.
+
+Scope, in Daniel's words: this is one run by the ADAE author through an adapter he wrote, not an independent check. ADAE#52 is a draft and hasn't been reviewed.
+
 ## Relation to ARIA
 
 ARIA identifies agents and their principals. These materials test the authority that passes **between** those identities. ARIA §6 plans this but doesn't yet specify it in detail. ARIA AP 1.0 refuses delegated credentials, so nothing here is an ARIA conformance test today. The materials are offered as input for when sub-agent credentials are specified.
