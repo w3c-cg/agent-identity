@@ -1,0 +1,153 @@
+{
+ "name": "middle-hop-revoked-acceptance-only",
+ "question": "The same chain and revocation of d-1, but T's only record is its acceptance (a 202 / accepted receipt). With no signed commit record, can the commit be placed after the revocation?",
+ "aria": "§7; AMEP §5.12.9; open question 2: an acceptance is never read as the commit",
+ "model": {
+  "source": "mattdfuchs/agent-action-model",
+  "statement": null,
+  "note": "As middle-hop-revoked, with the commit record removed."
+ },
+ "expect": {
+  "outcome": "unresolved",
+  "invariant": "I7",
+  "need": "receipt"
+ },
+ "packet": {
+  "mandates": [
+   {
+    "id": "m-1",
+    "kind": "mandate",
+    "principal": "did:web:acme.example:people:hr-lead",
+    "claims": {
+     "actions": [
+      "hiring.read",
+      "calendar.write",
+      "communication.send"
+     ],
+     "resources": [
+      "hiring:candidate/*",
+      "calendar:interview/*",
+      "communication:candidate/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "external_send",
+     "exp": 100,
+     "depth": 2
+    },
+    "proof": {
+     "kid": "issuer-1",
+     "alg": "Ed25519",
+     "sig": "1b74976ee6e63b6b3143dbf05fae6e7d5f1b9329d94942adffae46b8bbf601d46db50d6c28b225a2fc6da64f5a1fea07b1b18c97f50a533dadbcdf06b0310f0c"
+    }
+   }
+  ],
+  "delegations": [
+   {
+    "id": "d-1",
+    "kind": "delegation",
+    "parent": "m-1",
+    "claims": {
+     "actions": [
+      "calendar.write"
+     ],
+     "resources": [
+      "calendar:interview/req-1042/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "write_shared",
+     "exp": 90,
+     "depth": 1
+    },
+    "proof": {
+     "kid": "issuer-1",
+     "alg": "Ed25519",
+     "sig": "5a730c3fce367d22a6296f9d5a76e6446530f6dd9c725e7c317c8602810f963029223a1b984407c26d3bad07460a35b956673fa84c8b05f57f0895f64c52b001"
+    }
+   },
+   {
+    "id": "d-2",
+    "kind": "delegation",
+    "parent": "d-1",
+    "claims": {
+     "actions": [
+      "calendar.write"
+     ],
+     "resources": [
+      "calendar:interview/req-1042/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "write_shared",
+     "exp": 80,
+     "depth": 0
+    },
+    "proof": {
+     "kid": "issuer-1",
+     "alg": "Ed25519",
+     "sig": "f723563e7512acf52cc4cd85d92a982e602e88582aee9be28dce0c397c6006e943baa6b784a01d4f37274fbd37bffa78990d8cfc5154ffd469d471012647c60d"
+    }
+   }
+  ],
+  "interpretations": [
+   {
+    "id": "a-1",
+    "kind": "interpretation",
+    "source": "curated",
+    "adapter": "calendar_api",
+    "version": "v3",
+    "proof": {
+     "kid": "host-1",
+     "alg": "Ed25519",
+     "sig": "9de850b145362f00f8a15c4f3dcbb31d3f28c4258ad3845fc44da4775b88a6a417c16f6e96473e64a2a66514cb501e5b1fab61942e11f623113b59733315360e"
+    }
+   }
+  ],
+  "invocations": [
+   {
+    "id": "i-1",
+    "kind": "invocation",
+    "authority_ref": "d-2",
+    "interpretation_ref": "a-1",
+    "actor": "did:aria:acme.example:reminder-agent",
+    "t": 10,
+    "declared": {
+     "action": "calendar.write",
+     "resource": "calendar:interview/req-1042/slot-3",
+     "effect": "write_shared"
+    },
+    "proof": {
+     "kid": "host-1",
+     "alg": "Ed25519",
+     "sig": "002ec4b2c0020b6cde0cb8efe01bca110fe941c720fb6a0bce974de13559515eab99913a535f4bf0e9d01846b1d279908d44298564836321110833e3c0287105"
+    }
+   }
+  ],
+  "effects": [],
+  "revocations": [
+   {
+    "kind": "revocation",
+    "target": "d-1",
+    "t": 15,
+    "proof": {
+     "kid": "issuer-1",
+     "alg": "Ed25519",
+     "sig": "6dff02212d262394ca266611375298952e129b200a31488dc82197ed63454c44a90f6a6ae464a8dd19a08bc5da8e9b99872e70bb943804d8c70874b9056cda08"
+    }
+   }
+  ]
+ }
+}

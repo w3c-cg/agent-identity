@@ -1,0 +1,241 @@
+{
+ "name": "revoked-after-commit-log-order",
+ "authors": [
+  "Daniel Carredano (ADAE)",
+  "Staford Titus Selvaraj (AMEP)"
+ ],
+ "source": "https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/issues/410",
+ "question": "As revoked-after-commit-no-ordering-record, but the mandate's revocations go to a witnessed log, and T's commit record is included in that log before the revocation. Does the log's order place the commit first, with no clocks?",
+ "aria": "§7 revocation is terminal; the commit is ordered by the committing party's own record (time with stated precision, or log inclusion)",
+ "expect": {
+  "outcome": "preserved",
+  "invariant": "-"
+ },
+ "packet": {
+  "amep_version": "0.3",
+  "mandates": [
+   {
+    "id": "m-1",
+    "kind": "mandate",
+    "principal": "did:web:acme.example:people:hr-lead",
+    "subject_agent": "did:aria:acme.example:hiring-agent",
+    "revocation": {
+     "log": "log:acme-revocations"
+    },
+    "claims": {
+     "actions": [
+      "hiring.read",
+      "calendar.write",
+      "communication.send"
+     ],
+     "resources": [
+      "hiring:candidate/*",
+      "calendar:interview/*",
+      "communication:candidate/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "external_send",
+     "exp": 100000,
+     "depth": 2
+    },
+    "proof": {
+     "kid": "aria-hr-lead-issuer",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "2346d7da3b4f99417d2cea951b19e9b40c491265a83015dd7db6fb3c30d6bf969e1eecbc34d60e7f63766ecf634b3443efeddfa8cc6baf9e22be1bf05f89ba0c"
+    }
+   }
+  ],
+  "delegations": [
+   {
+    "id": "d-1",
+    "kind": "delegation",
+    "parent": "m-1",
+    "delegate": "did:aria:acme.example:scheduling-agent",
+    "claims": {
+     "actions": [
+      "calendar.write"
+     ],
+     "resources": [
+      "calendar:interview/req-1042/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "write_shared",
+     "exp": 90000,
+     "depth": 0
+    },
+    "proof": {
+     "kid": "aria-hiring-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "d76e576b07b5b70d3bf9e0f02957277913391b0a48ac7f7fcd16aaeac68b30037feedbafd0145200cf39a88db4d055ccee20ed489d715138c5dffa7b17f80b0f"
+    }
+   }
+  ],
+  "interpretations": [
+   {
+    "id": "a-1",
+    "kind": "interpretation",
+    "source": "curated",
+    "adapter": "calendar_api",
+    "version": "v3",
+    "proof": {
+     "kid": "aria-scheduling-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "b5aec36269b0097191a60d5754b253a548c4c5aeb8f60c989d0115da3ac98f4a35b26bd31cc8008f279165e98771ffefbba6e5657468142e403e7b09a75c6f07"
+    }
+   }
+  ],
+  "checkpoints": [
+   {
+    "kind": "checkpoint",
+    "log": "log:acme-revocations",
+    "size": 8,
+    "root": "5c2f07b3991c3e3ac44b95455ca24fd2374ad25e7b72f1b74438676666f30e64",
+    "t": 9,
+    "proof": {
+     "kid": "aria-revocation-log",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "f5201489031318604fba2866353d18a5ac8866c8136ebc82ba3bd5b027b508d51c259d5a0db90b7329fa12ecfae8a8469df2a4e6185dc58e6a8c38255eb78600"
+    },
+    "cosignatures": [
+     {
+      "kid": "aria-log-witness-1",
+      "alg": "Ed25519",
+      "v": 2,
+      "sig": "62f64534319abfa9794d41cbd5827bf3f47312f5944984bc770391aac97ac0f5b8f764f2839f65c7f157d9553c87a65785146021a70a2e1c5a1b5e98c9dd2403"
+     },
+     {
+      "kid": "aria-log-witness-2",
+      "alg": "Ed25519",
+      "v": 2,
+      "sig": "9440eb7a271ad8a6fc4077fcada4d03f4e5cf05679d266431eab97276269b221bcd545ccf0ce8e369ca3ef4c325123fa45852ab282380304a8013cce413f030c"
+     }
+    ]
+   },
+   {
+    "kind": "checkpoint",
+    "log": "log:acme-revocations",
+    "size": 3,
+    "root": "f22234abad722bfac9dc0757bb7d3bb734c1d1c9018b7b894c8600a131124c90",
+    "t": 9,
+    "proof": {
+     "kid": "aria-revocation-log",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "8d30f8280601d632714aa0b18d317087b50895104e63811e93a802c847ae903c9f05bcbe347f4b6adc0bdcf0bdb016d15f0c97285f7e3eb894ad84c10407f30a"
+    },
+    "cosignatures": [
+     {
+      "kid": "aria-log-witness-1",
+      "alg": "Ed25519",
+      "v": 2,
+      "sig": "5a5fc6843ccd3fa6bbc73c7148918279d18babe177f08b6f7fa31c59934112c19a18d4d313d1636a5e660b10d6ae0029b1744e1e9b3087bc0951a5a017c54307"
+     },
+     {
+      "kid": "aria-log-witness-2",
+      "alg": "Ed25519",
+      "v": 2,
+      "sig": "450bed931af6e058af47be1f5dc2a022e2362f4d07d748dfde9b8d820816e018bb998e633bc6a1e2f10ec44058637a6f85b6a8cb255622664226b5d33239e209"
+     }
+    ]
+   }
+  ],
+  "inclusions": [
+   {
+    "log": "log:acme-revocations",
+    "digest": "f2643854f7457a3119f8372da1dcfdfc05dbe6d0625238736895a526b4254e85",
+    "index": 6,
+    "size": 8,
+    "path": [
+     "2fd08fa74271b016096b667529666dee700c6267b185a123fb0fa17e7f70ce9c",
+     "c0092d5f90e1859fb4e70ed41468f728c04804730967992ab8e230fcf88b48a5",
+     "bb6bebc2804fe68184f62838caf4011748365b7ab2de798ecf4a10d65cf31911"
+    ]
+   },
+   {
+    "log": "log:acme-revocations",
+    "digest": "300cd9f2ba85f50ff252f01dbe82df0ffedca043bccb238f901f899a5104135d",
+    "index": 4,
+    "size": 8,
+    "path": [
+     "94a15426d918c259b5ab23209d1e3fa476b61db328b79c06566fe16e1d7ac8f0",
+     "5a08da476233f67f2d97e38f0f5969acb3521c9df6ae9a4cf07752f837469f3c",
+     "bb6bebc2804fe68184f62838caf4011748365b7ab2de798ecf4a10d65cf31911"
+    ]
+   }
+  ],
+  "invocations": [
+   {
+    "id": "i-1",
+    "kind": "invocation",
+    "authority_ref": "d-1",
+    "interpretation_ref": "a-1",
+    "actor": "did:aria:acme.example:scheduling-agent",
+    "t": 10,
+    "declared": {
+     "action": "calendar.write",
+     "resource": "calendar:interview/req-1042/slot-3",
+     "effect": "write_shared"
+    },
+    "pre_checkpoint": "f6d1ef5ba24ca2a44a7015f27489620904082769b3f08d0953f2fda9c257b301",
+    "proof": {
+     "kid": "aria-scheduling-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "655846cc51b194b383e6854e84411192e1cc13de6ea5a883745bf3cd163b22b177f8deb91674a0de68511c916053798e9f0d386e9141d623682122a2edb05404"
+    }
+   }
+  ],
+  "effects": [
+   {
+    "id": "e-1",
+    "kind": "effect",
+    "invocation": "i-1",
+    "observed_by": "service:calendar.acme.example",
+    "assurance": "L3",
+    "invocation_digest": "0e76fd3d1ff2cf75de6b0c3dff33de9d208254a45a3054a419b24dc447062a49",
+    "executed": {
+     "action": "calendar.write",
+     "resource": "calendar:interview/req-1042/slot-3",
+     "effect": "write_shared",
+     "released": [],
+     "reversible": true,
+     "t": 20
+    },
+    "proof": {
+     "kid": "aria-calendar-service",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "c003917b860d3b37f72813afabaaf36a3f201abf1c5913b3246f06cca0db72033a22f33a74caf42e31f8b88c3071cf0144eb7153087174ae6b9eee002137df06"
+    }
+   }
+  ],
+  "revocations": [
+   {
+    "id": "r-1",
+    "kind": "revocation",
+    "target": "m-1",
+    "t": 25,
+    "proof": {
+     "kid": "aria-hr-lead-issuer",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "742d0cbef2e2f117eeb992666bad12a5f674791607baa30defa47bbdf0b1261b3e61cdbf183be1e837e22161a9f6722274a4cd85422a6f9239dc5002878f2f01"
+    }
+   }
+  ]
+ }
+}

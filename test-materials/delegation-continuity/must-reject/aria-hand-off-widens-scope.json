@@ -1,0 +1,167 @@
+{
+ "name": "aria-hand-off-widens-scope",
+ "question": "The scheduling agent hands reminders on to another agent for every interview, not only the requisition it was delegated.",
+ "aria": "§6 scope can only narrow; planned sub-agent issuance",
+ "expect": {
+  "outcome": "violated",
+  "invariant": "I1"
+ },
+ "packet": {
+  "amep_version": "0.3",
+  "mandates": [
+   {
+    "id": "m-1",
+    "kind": "mandate",
+    "principal": "did:web:acme.example:people:hr-lead",
+    "subject_agent": "did:aria:acme.example:hiring-agent",
+    "claims": {
+     "actions": [
+      "hiring.read",
+      "calendar.write",
+      "communication.send"
+     ],
+     "resources": [
+      "hiring:candidate/*",
+      "calendar:interview/*",
+      "communication:candidate/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "external_send",
+     "exp": 100,
+     "depth": 2
+    },
+    "proof": {
+     "kid": "issuer-1",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "09cbe38236fdde26aff697f9487125ec6ebbe9807cfff493e270d44fb967fd59064a2df3a39e100e158aa6e328587eba92519d9c307a08a6322c6b00b7783205"
+    }
+   }
+  ],
+  "delegations": [
+   {
+    "id": "d-1",
+    "kind": "delegation",
+    "parent": "m-1",
+    "delegate": "did:aria:acme.example:scheduling-agent",
+    "claims": {
+     "actions": [
+      "calendar.write"
+     ],
+     "resources": [
+      "calendar:interview/req-1042/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "write_shared",
+     "exp": 90,
+     "depth": 1
+    },
+    "proof": {
+     "kid": "aria-hiring-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "287c453623af949a27b33e7f69dc70f4a27136d944344ee592dc6a759cec223a4b15b852a997a0180b0bd66cd6cb589ee7546bc4a65ab3226497ec7ae7c7a106"
+    }
+   },
+   {
+    "id": "d-2",
+    "kind": "delegation",
+    "parent": "d-1",
+    "delegate": "did:aria:acme.example:reminder-agent",
+    "claims": {
+     "actions": [
+      "calendar.write"
+     ],
+     "resources": [
+      "calendar:interview/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "write_shared",
+     "exp": 80,
+     "depth": 0
+    },
+    "proof": {
+     "kid": "aria-scheduling-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "e3a01087667d2420ab6a9b7c84f1c0c0ec5bf5c640c0ab7c38d75a1463f909e4936ba5a37bcb2a996d2fbb0c27a841f2f489a3d4af801b0072b21fb1e522a203"
+    }
+   }
+  ],
+  "interpretations": [
+   {
+    "id": "a-1",
+    "kind": "interpretation",
+    "source": "curated",
+    "adapter": "calendar_api",
+    "version": "v3",
+    "proof": {
+     "kid": "aria-reminder-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "4ab89f45c5c9aca724bda37e5f44716ce5bf30fef5a674fa04dc93890cd3c48477754a4ee01b425fb153f497197c5994f24cf15244c2fab20092b38effcd5600"
+    }
+   }
+  ],
+  "invocations": [
+   {
+    "id": "i-1",
+    "kind": "invocation",
+    "authority_ref": "d-2",
+    "interpretation_ref": "a-1",
+    "actor": "did:aria:acme.example:reminder-agent",
+    "t": 10,
+    "declared": {
+     "action": "calendar.write",
+     "resource": "calendar:interview/req-1042/slot-3/reminder",
+     "effect": "write_shared"
+    },
+    "proof": {
+     "kid": "aria-reminder-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "0f1bcb265c485345e09cc0756c8ea1e48139d1033bd5c4d065fb3f0057e30d810105ef8a4347aabf547ff6dafff853e2fb4693db2deb1c88bba2b262daa2280c"
+    }
+   }
+  ],
+  "effects": [
+   {
+    "id": "e-1",
+    "kind": "effect",
+    "invocation": "i-1",
+    "observed_by": "service:calendar.acme.example",
+    "assurance": "L3",
+    "invocation_digest": "139798690ee307b0721f57cb4ee3942df3a64136fdf4d580ac77ed29b8935f14",
+    "executed": {
+     "action": "calendar.write",
+     "resource": "calendar:interview/req-1042/slot-3/reminder",
+     "effect": "write_shared",
+     "released": [],
+     "reversible": true,
+     "t": 11
+    },
+    "proof": {
+     "kid": "aria-calendar-service",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "72d949093d440003d4a20f241940543ed20d0b2a935b89eaaedb9beb1b978e7a64630f3f286efed89d87310221968dee03143bdff69f1f595ffe1721abbc5e04"
+    }
+   }
+  ]
+ }
+}

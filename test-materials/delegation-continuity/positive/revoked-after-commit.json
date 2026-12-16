@@ -1,0 +1,157 @@
+{
+ "name": "revoked-after-commit",
+ "authors": [
+  "Daniel Carredano (ADAE)",
+  "Staford Titus Selvaraj (AMEP)"
+ ],
+ "source": "https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/issues/410",
+ "question": "B's call is claimed at t=10, T commits the write at t=20, and H's mandate is revoked at t=25. T's signed commit record names T and states its clock's precision (1 s), as does the revocation's issuer. Was the authority in force when the effect committed?",
+ "aria": "§7 revocation is terminal; the commit is ordered by the committing party's own record (time with stated precision, or log inclusion)",
+ "expect": {
+  "outcome": "preserved",
+  "invariant": "-"
+ },
+ "packet": {
+  "amep_version": "0.3",
+  "mandates": [
+   {
+    "id": "m-1",
+    "kind": "mandate",
+    "principal": "did:web:acme.example:people:hr-lead",
+    "subject_agent": "did:aria:acme.example:hiring-agent",
+    "claims": {
+     "actions": [
+      "hiring.read",
+      "calendar.write",
+      "communication.send"
+     ],
+     "resources": [
+      "hiring:candidate/*",
+      "calendar:interview/*",
+      "communication:candidate/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "external_send",
+     "exp": 100000,
+     "depth": 2
+    },
+    "proof": {
+     "kid": "aria-hr-lead-issuer",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "bf726c1bcc941e8dfa741fc911fc0e7ee4563ec16afd1d6018ad6fcb94525a5d2a602f2d3553669ea63c34df3d0ba6ed44c5c62be5c088b2960e45b9a7101e02"
+    }
+   }
+  ],
+  "delegations": [
+   {
+    "id": "d-1",
+    "kind": "delegation",
+    "parent": "m-1",
+    "delegate": "did:aria:acme.example:scheduling-agent",
+    "claims": {
+     "actions": [
+      "calendar.write"
+     ],
+     "resources": [
+      "calendar:interview/req-1042/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "write_shared",
+     "exp": 90000,
+     "depth": 0
+    },
+    "proof": {
+     "kid": "aria-hiring-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "d76e576b07b5b70d3bf9e0f02957277913391b0a48ac7f7fcd16aaeac68b30037feedbafd0145200cf39a88db4d055ccee20ed489d715138c5dffa7b17f80b0f"
+    }
+   }
+  ],
+  "interpretations": [
+   {
+    "id": "a-1",
+    "kind": "interpretation",
+    "source": "curated",
+    "adapter": "calendar_api",
+    "version": "v3",
+    "proof": {
+     "kid": "aria-scheduling-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "b5aec36269b0097191a60d5754b253a548c4c5aeb8f60c989d0115da3ac98f4a35b26bd31cc8008f279165e98771ffefbba6e5657468142e403e7b09a75c6f07"
+    }
+   }
+  ],
+  "invocations": [
+   {
+    "id": "i-1",
+    "kind": "invocation",
+    "authority_ref": "d-1",
+    "interpretation_ref": "a-1",
+    "actor": "did:aria:acme.example:scheduling-agent",
+    "t": 10,
+    "declared": {
+     "action": "calendar.write",
+     "resource": "calendar:interview/req-1042/slot-3",
+     "effect": "write_shared"
+    },
+    "proof": {
+     "kid": "aria-scheduling-agent-host",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "c16bc33adb022db33c70734b2b8ef5f19c0a86bc25c52b199d63fce772174332c70e85c321d1b29b0d255bb1d512475d5719910c1baaccc4b75b7ed01fa2bf0c"
+    }
+   }
+  ],
+  "effects": [
+   {
+    "id": "e-1",
+    "kind": "effect",
+    "invocation": "i-1",
+    "observed_by": "service:calendar.acme.example",
+    "assurance": "L3",
+    "invocation_digest": "726675972db9af0128eea5c8522290992d485f4eac203bb7d70edf5d30500577",
+    "executed": {
+     "action": "calendar.write",
+     "resource": "calendar:interview/req-1042/slot-3",
+     "effect": "write_shared",
+     "released": [],
+     "reversible": true,
+     "t": 20
+    },
+    "proof": {
+     "kid": "aria-calendar-service-commit",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "e0f425748fecf03cbd51a83891f7c10a214437d5666b688929a0b74fb2dbe7fd9b5bddda760ffc23c7f2312035f5adf4ceeffe4c2153132eb8d054c1820b5b04"
+    }
+   }
+  ],
+  "revocations": [
+   {
+    "id": "r-1",
+    "kind": "revocation",
+    "target": "m-1",
+    "t": 25,
+    "proof": {
+     "kid": "aria-hr-lead-issuer",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "742d0cbef2e2f117eeb992666bad12a5f674791607baa30defa47bbdf0b1261b3e61cdbf183be1e837e22161a9f6722274a4cd85422a6f9239dc5002878f2f01"
+    }
+   }
+  ]
+ }
+}

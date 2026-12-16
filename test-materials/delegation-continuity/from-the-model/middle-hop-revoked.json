@@ -1,0 +1,174 @@
+{
+ "name": "middle-hop-revoked",
+ "question": "A delegates to B (d-1), B to C (d-2). C's call under d-2 is claimed at t=10, d-1, the middle hop, is revoked at t=15 while H's mandate stays in force, and T commits the write at t=20. Was the authority in force when the effect was committed?",
+ "aria": "§7 revocation is terminal and propagates down the chain; AMEP §5.12.9 (cascade)",
+ "model": {
+  "source": "mattdfuchs/agent-action-model",
+  "statement": null,
+  "note": "From Kenne Ives's review. The model's statement is to be added by Matthew Fuchs at a pinned commit. Its nearest run, h-revokes-d1 (tag amep-runs-2026-12-09), revokes d-1 before the call; this case puts a hop below d-1 and the revocation between the claim and the commit."
+ },
+ "expect": {
+  "outcome": "violated",
+  "invariant": "I6",
+  "blame": "agent"
+ },
+ "packet": {
+  "mandates": [
+   {
+    "id": "m-1",
+    "kind": "mandate",
+    "principal": "did:web:acme.example:people:hr-lead",
+    "claims": {
+     "actions": [
+      "hiring.read",
+      "calendar.write",
+      "communication.send"
+     ],
+     "resources": [
+      "hiring:candidate/*",
+      "calendar:interview/*",
+      "communication:candidate/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "external_send",
+     "exp": 100,
+     "depth": 2
+    },
+    "proof": {
+     "kid": "issuer-1",
+     "alg": "Ed25519",
+     "sig": "1b74976ee6e63b6b3143dbf05fae6e7d5f1b9329d94942adffae46b8bbf601d46db50d6c28b225a2fc6da64f5a1fea07b1b18c97f50a533dadbcdf06b0310f0c"
+    }
+   }
+  ],
+  "delegations": [
+   {
+    "id": "d-1",
+    "kind": "delegation",
+    "parent": "m-1",
+    "claims": {
+     "actions": [
+      "calendar.write"
+     ],
+     "resources": [
+      "calendar:interview/req-1042/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "write_shared",
+     "exp": 90,
+     "depth": 1
+    },
+    "proof": {
+     "kid": "issuer-1",
+     "alg": "Ed25519",
+     "sig": "5a730c3fce367d22a6296f9d5a76e6446530f6dd9c725e7c317c8602810f963029223a1b984407c26d3bad07460a35b956673fa84c8b05f57f0895f64c52b001"
+    }
+   },
+   {
+    "id": "d-2",
+    "kind": "delegation",
+    "parent": "d-1",
+    "claims": {
+     "actions": [
+      "calendar.write"
+     ],
+     "resources": [
+      "calendar:interview/req-1042/*"
+     ],
+     "deny_resources": [
+      "calendar:interview/executive/*"
+     ],
+     "data": [
+      "candidate_pii->internal"
+     ],
+     "ceiling": "write_shared",
+     "exp": 80,
+     "depth": 0
+    },
+    "proof": {
+     "kid": "issuer-1",
+     "alg": "Ed25519",
+     "sig": "f723563e7512acf52cc4cd85d92a982e602e88582aee9be28dce0c397c6006e943baa6b784a01d4f37274fbd37bffa78990d8cfc5154ffd469d471012647c60d"
+    }
+   }
+  ],
+  "interpretations": [
+   {
+    "id": "a-1",
+    "kind": "interpretation",
+    "source": "curated",
+    "adapter": "calendar_api",
+    "version": "v3",
+    "proof": {
+     "kid": "host-1",
+     "alg": "Ed25519",
+     "sig": "9de850b145362f00f8a15c4f3dcbb31d3f28c4258ad3845fc44da4775b88a6a417c16f6e96473e64a2a66514cb501e5b1fab61942e11f623113b59733315360e"
+    }
+   }
+  ],
+  "invocations": [
+   {
+    "id": "i-1",
+    "kind": "invocation",
+    "authority_ref": "d-2",
+    "interpretation_ref": "a-1",
+    "actor": "did:aria:acme.example:reminder-agent",
+    "t": 10,
+    "declared": {
+     "action": "calendar.write",
+     "resource": "calendar:interview/req-1042/slot-3",
+     "effect": "write_shared"
+    },
+    "proof": {
+     "kid": "host-1",
+     "alg": "Ed25519",
+     "sig": "002ec4b2c0020b6cde0cb8efe01bca110fe941c720fb6a0bce974de13559515eab99913a535f4bf0e9d01846b1d279908d44298564836321110833e3c0287105"
+    }
+   }
+  ],
+  "effects": [
+   {
+    "id": "e-1",
+    "kind": "effect",
+    "invocation": "i-1",
+    "observed_by": "service:calendar.acme.example",
+    "assurance": "L3",
+    "executed": {
+     "action": "calendar.write",
+     "resource": "calendar:interview/req-1042/slot-3",
+     "effect": "write_shared",
+     "released": [],
+     "reversible": true,
+     "t": 20
+    },
+    "proof": {
+     "kid": "observer-1",
+     "alg": "Ed25519",
+     "sig": "26303e41f488416a865347bbb98b264370c03720d7c2a640e1c72d1486b95370c72f9beac48f0677eafcfbc6ce4a81f17f4d3072a69d2c454656b34ab0d97d0b"
+    }
+   }
+  ],
+  "revocations": [
+   {
+    "kind": "revocation",
+    "target": "d-1",
+    "t": 15,
+    "proof": {
+     "kid": "issuer-1",
+     "alg": "Ed25519",
+     "sig": "6dff02212d262394ca266611375298952e129b200a31488dc82197ed63454c44a90f6a6ae464a8dd19a08bc5da8e9b99872e70bb943804d8c70874b9056cda08"
+    }
+   }
+  ]
+ }
+}
