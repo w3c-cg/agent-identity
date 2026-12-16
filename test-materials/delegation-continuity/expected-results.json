@@ -1,7 +1,7 @@
 {
  "about": "Expected outcome of every vector in this folder, taken from each vector's own `expect` member. Regenerate after adding a vector: python3 tools/expected_results.py .",
  "format": "AMEP 0.3 evidence packets; outcomes preserved | violated | unresolved",
- "count": 32,
+ "count": 34,
  "vectors": [
   {
    "file": "positive/approval-bound-to-effect.json",
@@ -128,6 +128,19 @@
    "name": "redelegation-without-right",
    "outcome": "violated",
    "invariant": "I1"
+  },
+  {
+   "file": "must-reject/revoked-3600s-before-commit-one-precision-unstated.json",
+   "name": "revoked-3600s-before-commit-one-precision-unstated",
+   "outcome": "unresolved",
+   "invariant": "I6",
+   "need": "ordering"
+  },
+  {
+   "file": "must-reject/revoked-3602s-before-commit-one-precision-unstated.json",
+   "name": "revoked-3602s-before-commit-one-precision-unstated",
+   "outcome": "violated",
+   "invariant": "I6"
   },
   {
    "file": "must-reject/revoked-after-commit-no-ordering-record.json",

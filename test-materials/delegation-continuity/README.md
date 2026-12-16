@@ -23,7 +23,7 @@ The scenario extends the group's hiring use case by one delegation hop. Each vec
 
 ## What is here now
 
-32 vectors: 8 in `positive/`, 22 in `must-reject/` and 2 in [`from-the-model/`](from-the-model/). Twenty-nine cover the five questions raised on this list in September:
+34 vectors: 8 in `positive/`, 24 in `must-reject/` and 2 in [`from-the-model/`](from-the-model/). Thirty-one cover the five questions raised on this list in September:
 
 | Question | Vectors |
 |---|---|
@@ -31,7 +31,7 @@ The scenario extends the group's hiring use case by one delegation hop. Each vec
 | Which constraints from H's authorization survived? | `delegation-drops-a-deny`, `deny-added-by-delegate`, `delegation-outlives-parent` |
 | Did A have authority to re-delegate? | `redelegation-without-right`, `depth-not-decreasing` |
 | Did the effective scope expand along the chain? | `delegation-widens-scope`, `delegation-raises-effect-class`, `effect-outside-delegated-scope`, `executed-differs-from-declared` |
-| Has any upstream authorization been revoked? | `root-revoked-before-action`, `status-shows-revoked`, `stale-status`, `fresh-status`, `revoked-after-the-action`; and, between the claim and the commit, `revoked-between-claim-and-commit`, `revoked-between-claim-and-commit-acceptance-only`, `middle-hop-revoked`, `middle-hop-revoked-acceptance-only`; and, ordered by the commit record, the five vectors of [the commit-record pair](#the-commit-record-pair) |
+| Has any upstream authorization been revoked? | `root-revoked-before-action`, `status-shows-revoked`, `stale-status`, `fresh-status`, `revoked-after-the-action`; and, between the claim and the commit, `revoked-between-claim-and-commit`, `revoked-between-claim-and-commit-acceptance-only`, `middle-hop-revoked`, `middle-hop-revoked-acceptance-only`; and, ordered by the commit record, the seven vectors of [the commit-record pair](#the-commit-record-pair) |
 
 Three further vectors cover required human approval: `approval-bound-to-effect`, `approval-for-a-different-effect` and `approval-replayed`. [`USE-CASE.md`](USE-CASE.md) maps them to ARIA and lists the open questions.
 
@@ -111,7 +111,7 @@ The evidence format is AMEP (Agentic Mandate Evidence Protocol), an open specifi
 npx --package @stafordtituss/amep@0.3.7 amep-protocol check-suite .
 ```
 
-Or, with no install and no network, open [`verify.html`](verify.html) in a current browser and click "Run all vectors" (the 30 in `positive/` and `must-reject/`). At AMEP `main` (`e04d057`), the Python reference verifier's `--check` agrees with the expected results on all 27 vectors, including the two in `from-the-model/`, and from that revision it compares blame and need as well as outcome and invariant. The JavaScript verifier's `check-suite` reads only `positive/` and `must-reject/`, and agrees on those 25. An earlier version of this README said both verifiers agreed on all 27 at `a771d46`. That doesn't hold for `--check`, which at `a771d46` reads only the 25 (Kai Karlstrom's run found this). Evaluated directly at `a771d46`, all 27 match. The first 23 were also checked with release 0.3.7 of both. With the commit-record pair, at AMEP `main` (`9c1c654`), the Python verifier's `--check` agrees on all 32 and the JavaScript `check-suite` on its 30, and the two verifiers give the same outcome, invariant, blame, need and basis for every one of the 32. `verify.html` now carries the evaluation code of that revision, and agrees on its 30.
+Or, with no install and no network, open [`verify.html`](verify.html) in a current browser and click "Run all vectors" (the 32 in `positive/` and `must-reject/`). At AMEP `main` (`e04d057`), the Python reference verifier's `--check` agrees with the expected results on all 27 vectors, including the two in `from-the-model/`, and from that revision it compares blame and need as well as outcome and invariant. The JavaScript verifier's `check-suite` reads only `positive/` and `must-reject/`, and agrees on those 25. An earlier version of this README said both verifiers agreed on all 27 at `a771d46`. That doesn't hold for `--check`, which at `a771d46` reads only the 25 (Kai Karlstrom's run found this). Evaluated directly at `a771d46`, all 27 match. The first 23 were also checked with release 0.3.7 of both. With the commit-record pair, at AMEP `main` (`9c1c654`), the Python verifier's `--check` agrees on all 32 and the JavaScript `check-suite` on its 30, and the two verifiers give the same outcome, invariant, blame, need and basis for every one of the 32. `verify.html` now carries the evaluation code of that revision, and agrees on its 30. With the two on missing precision, at the same revision, `--check` agrees on all 34, `check-suite` and `verify.html` on their 32, and the two verifiers again give the same outcome, invariant, blame, need and basis for all 34.
 
 [`expected-results.json`](expected-results.json) lists every vector's expected outcome and deciding invariant in one file, generated from the vectors themselves by `python3 tools/expected_results.py .`. Regenerate it after adding a vector.
 
